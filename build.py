@@ -138,7 +138,7 @@ def page(l):
 <meta property="og:locale" content="{'es_ES' if l=='es' else 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=2">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -200,7 +200,7 @@ def page(l):
 </div>
 <p class="copy">© <span id="y">2026</span> SPC Server · SPC ENTERPRISE INC. {t['rights']}</p>
 </div></footer>
-<script src="/script.js" defer></script>
+<script src="/script.js?v=2" defer></script>
 </body>
 </html>
 '''
