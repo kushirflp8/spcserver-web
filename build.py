@@ -24,7 +24,7 @@ T = {
  'es': dict(
   title='SPC Server | Hosting, desarrollo web y soluciones digitales',
   desc='SPC Server: hosting, desarrollo web, streaming y soluciones digitales para empresas y emprendedores en EE. UU. y Latinoamérica.',
-  nav=[('#nosotros','Nosotros'),('#servicios','Servicios'),('#precios','Precios'),('#clientes','Clientes'),('#contacto-sec','Contacto')],
+  nav=[('#servicios','Servicios'),('#precios','Precios'),('#nosotros','Nosotros'),('#contacto-sec','Contacto')], cta_nav='Solicitar cotización',
   menu='Menú', skip='Saltar al contenido',
   tag='SPC SERVER',
   h1='Tecnología que <em>impulsa tu negocio</em>', sub='Hosting, streaming y soluciones digitales',
@@ -70,7 +70,7 @@ T = {
  'en': dict(
   title='SPC Server | Hosting, web development and digital solutions',
   desc='SPC Server: hosting, web development, streaming and digital solutions for businesses and entrepreneurs in the US and Latin America.',
-  nav=[('#nosotros','About'),('#servicios','Services'),('#precios','Pricing'),('#clientes','Customers'),('#contacto-sec','Contact')],
+  nav=[('#servicios','Services'),('#precios','Pricing'),('#nosotros','About'),('#contacto-sec','Contact')], cta_nav='Get a Quote',
   menu='Menu', skip='Skip to content',
   tag='SPC SERVER',
   h1='Technology That <em>Powers Your Business</em>', sub='Web Hosting, Streaming &amp; Digital Solutions',
@@ -119,7 +119,6 @@ def page(l):
     t = T[l]; pre = '' if l == 'es' else '../'
     nav = ''.join(f'<li><a href="{h}">{n}</a></li>' for h, n in t['nav'])
     stats = ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in t['stats'])
-    bars = ''.join(f'<i style="height:{h}%"></i>' for h in (35,55,48,70,62,85,74,92,80,96,88,100))
     founders = ''.join(f'<article class="card founder"><img src="/images/{img}.jpg" alt="{n}" width="88" height="88" loading="lazy"><div><h3>{n}</h3><p class="role">{r}</p><q>{q}</q></div></article>' for img, n, r, q in t['founders'])
     services = ''.join(f'<article class="card"><div class="ico">{ICO[i]}</div><h3>{n}</h3><p>{d}</p></article>' for i, n, d in t['services'])
     plan = lambda k, n, d, a, f, p: (f'<article class="card price{" pop" if p else ""}">{"<span class=badge>"+t["pop"]+"</span>" if p else ""}<h3>{n}</h3><p>{d}</p><div class="amount">${a}<span> {t["mo"]}</span></div><ul>{"".join("<li>"+x+"</li>" for x in f)}</ul><a class="btn {"btn-p" if p else "btn-s"}" href="#contacto-sec" data-plan="{k}{n}">{t["order"]}</a></article>')
@@ -155,7 +154,7 @@ def page(l):
 <meta property="og:locale" content="{'es_ES' if l=='es' else 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css?v=6">
+<link rel="stylesheet" href="/styles.css?v=7">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -164,7 +163,7 @@ def page(l):
 <header><div class="wrap nav">
 <a class="logo" href="{t['path']}">{LOGO}<span>SPC <b>Server</b></span></a>
 <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="{t['menu']}">☰</button>
-<nav aria-label="{t['menu']}"><ul class="menu" id="menu">{nav}
+<nav aria-label="{t['menu']}"><ul class="menu" id="menu">{nav}<li><a class="btn btn-p nav-cta" href="#contacto-sec">{t['cta_nav']}</a></li>
 <li class="lang" aria-label="Idioma / Language"><span aria-current="true">{t['here']}</span><a href="{o_path}" hreflang="{o_lang.lower()}" lang="{o_lang.lower()}">{o_lang}</a></li></ul></nav>
 </div></header>
 '''
@@ -172,7 +171,7 @@ def page(l):
 <section class="hero"><div class="wrap">
 <div><span class="tag">{t['tag']}</span><h1>{t['h1']}</h1><p class="sub">{t['sub']}</p><p class="lead">{t['lead']}</p>
 <div class="cta"><a class="btn btn-s" href="#servicios">{t['cta1']}</a><a class="btn btn-p" href="#contacto-sec">{t['cta2']}</a></div></div>
-<div class="live" aria-hidden="true"><small><span class="dot"></span>{t['live']} · STREAMING</small><div class="bars">{bars}</div><div class="stats">{stats}</div></div>
+<div class="visual"><img src="/images/hero.svg" alt="" width="480" height="340"><div class="stats">{stats}</div></div>
 </div></section>
 <section id="nosotros"><div class="wrap">
 <div class="head"><span class="tag">{t['a_tag']}</span><h2>{t['a_h']}</h2><p>{t['a_p']}</p></div>
@@ -219,7 +218,7 @@ def page(l):
 </div>
 <p class="copy">© <span id="y">2026</span> SPC Server. {t['rights']}</p>
 </div></footer>
-<script src="/script.js?v=6" defer></script>
+<script src="/script.js?v=7" defer></script>
 </body>
 </html>
 '''
