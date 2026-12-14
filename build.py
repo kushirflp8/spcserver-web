@@ -4,6 +4,8 @@ SITE = 'https://spcserver.com'
 TEL, TELH = '720-884-6542', '+17208846542'
 ADDR = ['3131 S. Vaughn Way Suite #135', 'Aurora, CO 80014']
 ICO = {
+ 'wrench': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>',
+ 'apps': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
  'code': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
  'cog': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8 7 17M17 7l2.8-2.8"/></svg>',
  'globe': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>',
@@ -36,9 +38,11 @@ T = {
   band_h='Servidores VPS en Estados Unidos', band_p='Alojamos tu web, tu radio y tu video en servidores VPS en EE. UU. Te atendemos por correo y teléfono desde Aurora, Colorado.',
   s_tag='Servicios', s_h='Lo que ofrecemos', s_p='Todo lo que tu negocio necesita para estar en internet, en un solo lugar.',
   services=[('server','Web Hosting','Alojamiento de páginas web, dominios y correo empresarial en servidores VPS en EE. UU.'),
-            ('code','Desarrollo Web','Creación, rediseño y mantenimiento de sitios web rápidos, seguros y adaptados al celular.'),
-            ('radio','Streaming','Radio online con Shoutcast o Icecast y video en vivo con Wowza.'),
-            ('cog','Soluciones Empresariales','Aplicaciones a medida y automatización de procesos para tu negocio.')],
+            ('code','Desarrollo web','Diseño y creación de sitios web rápidos, seguros y adaptados al celular.'),
+            ('wrench','Mantenimiento web','Actualizaciones, respaldos, seguridad y cambios de contenido para tu sitio.'),
+            ('radio','Streaming de audio','Radio online con Shoutcast o Icecast, con panel de control y estadísticas.'),
+            ('cog','Administración de servidores','Configuración, monitoreo y mantenimiento de servidores VPS y cPanel.'),
+            ('apps','Aplicaciones empresariales','Aplicaciones a medida y automatización de procesos para tu negocio.')],
   p_tag='Planes y tarifas', p_h='Precios claros para empezar', p_p='Planes mensuales simples y transparentes para streaming profesional de audio y video.',
   mo='/ mes', pop='POPULAR', order='Contratar',
   plans=[('Shoutcast','Perfecto para una radio online con audiencia estable.','12.00',['Calidad 128 kbps','500 oyentes','Panel de control','Soporte por correo y teléfono'],False),
@@ -56,7 +60,7 @@ T = {
   where='Oficina', call='Teléfono', hours='Soporte técnico: lunes a viernes, 8:00–18:00 (hora de Colorado)',
   panels_h='Área de clientes', panels=[('https://clients.cast-control.net/clientarea.php','Panel de cliente y facturas'),('https://spcstreaming.net/cast/login/index.php','Panel Shoutcast / Icecast')],
   f_name='Nombre', f_mail='Correo electrónico', f_serv='Servicio', f_msg='Mensaje', f_send='Enviar mensaje',
-  f_opts=['Consulta general','Web Hosting','Desarrollo Web','Streaming','Soluciones Empresariales'],
+  f_opts=['Consulta general','Web Hosting','Desarrollo web','Mantenimiento web','Streaming de audio','Administración de servidores','Aplicaciones empresariales'],
   foot_p='Hosting, desarrollo web, streaming y soluciones digitales para EE. UU. y Latinoamérica.',
   foot_nav='Navegación', foot_soc='Síguenos', rights='Todos los derechos reservados.',
   other=('EN','/en/'), here='ES', path='/'),
@@ -77,9 +81,11 @@ T = {
   band_h='VPS servers in the United States', band_p='We host your website, radio and video on VPS servers in the USA. We support you by email and phone from Aurora, Colorado.',
   s_tag='Services', s_h='What we offer', s_p='Everything your business needs to be online, in one place.',
   services=[('server','Web Hosting','Website hosting, domains and business email on US-based VPS servers.'),
-            ('code','Web Development','Fast, secure, mobile-friendly websites: design, redesign and maintenance.'),
-            ('radio','Streaming','Online radio with Shoutcast or Icecast and live video with Wowza.'),
-            ('cog','Business Solutions','Custom applications and process automation for your business.')],
+            ('code','Web Development','Design and build of fast, secure, mobile-friendly websites.'),
+            ('wrench','Website Maintenance','Updates, backups, security and content changes for your site.'),
+            ('radio','Audio Streaming','Online radio with Shoutcast or Icecast, with control panel and statistics.'),
+            ('cog','Server Administration','Setup, monitoring and maintenance of VPS servers and cPanel.'),
+            ('apps','Business Applications','Custom applications and process automation for your business.')],
   p_tag='Plans and pricing', p_h='Clear pricing to get started', p_p='Simple, transparent monthly plans for professional audio and video streaming.',
   mo='/ month', pop='POPULAR', order='Order now',
   plans=[('Shoutcast','Perfect for an online radio with a steady audience.','12.00',['128 kbps quality','500 listeners','Control panel','Email and phone support'],False),
@@ -97,7 +103,7 @@ T = {
   where='Office', call='Phone', hours='Technical support: Monday–Friday, 8am–6pm (Mountain Time)',
   panels_h='Customer area', panels=[('https://clients.cast-control.net/clientarea.php','Client panel and invoices'),('https://spcstreaming.net/cast/login/index.php','Shoutcast / Icecast panel')],
   f_name='Name', f_mail='Email', f_serv='Service', f_msg='Message', f_send='Send message',
-  f_opts=['General inquiry','Web Hosting','Web Development','Streaming','Business Solutions'],
+  f_opts=['General inquiry','Web Hosting','Web Development','Website Maintenance','Audio Streaming','Server Administration','Business Applications'],
   foot_p='Hosting, web development, streaming and digital solutions for the US and Latin America.',
   foot_nav='Navigation', foot_soc='Follow us', rights='All rights reserved.',
   other=('ES','/'), here='EN', path='/en/'),
@@ -113,7 +119,7 @@ def page(l):
     plans = ''.join(f'<article class="card price{" pop" if p else ""}">{"<span class=badge>"+t["pop"]+"</span>" if p else ""}<h3>{n}</h3><p>{d}</p><div class="amount">${a}<span> {t["mo"]}</span></div><ul>{"".join("<li>"+x+"</li>" for x in f)}</ul><a class="btn {"btn-p" if p else "btn-s"}" href="#contacto-sec" data-plan="Streaming: {n}">{t["order"]}</a></article>' for n, d, a, f, p in t['plans'])
     quotes = ''.join(f'<article class="card quote"><p>“{q}”</p><div class="who"><span class="flag">{c}</span><div><b>{n}</b><span>{w}</span></div></div></article>' for c, n, w, q in t['quotes'])
     panels = ''.join(f'<a href="{u}" target="_blank" rel="noopener">{n}<span aria-hidden="true">↗</span></a>' for u, n in t['panels'])
-    fo = [o for f in t['f_opts'] for o in ([f] + [f'Streaming: {p[0]}' for p in t['plans']] if f == 'Streaming' else [f])]
+    fo = [o for f in t['f_opts'] for o in ([f] + [f'Streaming: {p[0]}' for p in t['plans']] if 'Streaming' in f else [f])]
     opts = ''.join(f'<option>{o}</option>' for o in fo)
     ld = {"@context":"https://schema.org","@type":"LocalBusiness","name":"SPC Server",
           "url":SITE+t['path'],"telephone":TELH,"image":SITE+"/images/og.png","description":t['desc'],
@@ -167,7 +173,7 @@ def page(l):
 </div></section>
 <section id="servicios" class="alt"><div class="wrap">
 <div class="head"><span class="tag">{t['s_tag']}</span><h2>{t['s_h']}</h2><p>{t['s_p']}</p></div>
-<div class="grid g4">{services}</div>
+<div class="grid g3">{services}</div>
 </div></section>
 <section id="precios"><div class="wrap">
 <div class="head center"><span class="tag">{t['p_tag']}</span><h2>{t['p_h']}</h2><p>{t['p_p']}</p></div>
