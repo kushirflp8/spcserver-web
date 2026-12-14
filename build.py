@@ -25,9 +25,9 @@ T = {
   nav=[('#nosotros','Nosotros'),('#servicios','Servicios'),('#precios','Precios'),('#clientes','Clientes'),('#contacto-sec','Contacto')],
   menu='Menú', skip='Saltar al contenido',
   tag='SPC SERVER',
-  h1='Hosting, desarrollo web y soluciones digitales <em>para tu negocio</em>',
-  lead='Alojamiento web, administración de servidores y soluciones a medida para empresas y emprendedores en EE. UU. y Latinoamérica.',
-  cta1='Ver servicios', cta2='Solicitar cotización',
+  h1='Tecnología que <em>impulsa tu negocio</em>', sub='Hosting, streaming y soluciones digitales',
+  lead='Soluciones tecnológicas para impulsar empresas y emprendedores en Estados Unidos y Latinoamérica.',
+  cta1='Ver nuestros servicios', cta2='Cotización gratis',
   live='EN VIVO', stats=[('99.9%','uptime garantizado'),('L–V','soporte de 8 a 18 h'),('EE. UU.','servidores VPS'),('8+','años de servicio')],
   a_tag='Nosotros', a_h='Porque lograr un sueño es posible',
   a_p='SPC Server es un proveedor independiente de soluciones tecnológicas, especializado en alojamiento web, streaming y desarrollo de soluciones digitales para empresas y emprendedores.</p><p>Nuestro objetivo es ofrecer servicios confiables, atención personalizada y precios competitivos para clientes en Estados Unidos y Latinoamérica.',
@@ -66,9 +66,9 @@ T = {
   nav=[('#nosotros','About'),('#servicios','Services'),('#precios','Pricing'),('#clientes','Customers'),('#contacto-sec','Contact')],
   menu='Menu', skip='Skip to content',
   tag='SPC SERVER',
-  h1='Hosting, web development and digital solutions <em>for your business</em>',
-  lead='Web hosting, server management and custom solutions for businesses and entrepreneurs in the US and Latin America.',
-  cta1='See our services', cta2='Request a quote',
+  h1='Technology That <em>Powers Your Business</em>', sub='Web Hosting, Streaming &amp; Digital Solutions',
+  lead='Technology solutions that help businesses and entrepreneurs grow in the United States and Latin America.',
+  cta1='Explore Our Services', cta2='Get a Free Quote',
   live='LIVE', stats=[('99.9%','guaranteed uptime'),('Mon–Fri','support 8am–6pm'),('USA','VPS servers'),('8+','years of service')],
   a_tag='About us', a_h='Because making a dream come true is possible',
   a_p='SPC Server is an independent technology solutions provider specializing in web hosting, streaming and digital solutions for businesses and entrepreneurs.</p><p>Our goal is to offer reliable services, personalized support and competitive prices for customers in the United States and Latin America.',
@@ -141,7 +141,7 @@ def page(l):
 <meta property="og:locale" content="{'es_ES' if l=='es' else 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=4">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -156,7 +156,7 @@ def page(l):
 '''
     body = f'''<main id="main">
 <section class="hero"><div class="wrap">
-<div><span class="tag">{t['tag']}</span><h1>{t['h1']}</h1><p class="lead">{t['lead']}</p>
+<div><span class="tag">{t['tag']}</span><h1>{t['h1']}</h1><p class="sub">{t['sub']}</p><p class="lead">{t['lead']}</p>
 <div class="cta"><a class="btn btn-s" href="#servicios">{t['cta1']}</a><a class="btn btn-p" href="#contacto-sec">{t['cta2']}</a></div></div>
 <div class="live" aria-hidden="true"><small><span class="dot"></span>{t['live']} · STREAMING</small><div class="bars">{bars}</div><div class="stats">{stats}</div></div>
 </div></section>
@@ -203,7 +203,7 @@ def page(l):
 </div>
 <p class="copy">© <span id="y">2026</span> SPC Server. {t['rights']}</p>
 </div></footer>
-<script src="/script.js?v=3" defer></script>
+<script src="/script.js?v=4" defer></script>
 </body>
 </html>
 '''
