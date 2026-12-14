@@ -1,6 +1,6 @@
 <?php
 // Destinatario de los mensajes del formulario: cambiar al correo oficial antes de publicar.
-const DESTINO = 'CAMBIAR@spcserver.com';
+const DESTINO = 'support@spcserver.com';
 const LIMITE = 5; // envíos por IP cada hora
 
 header('Content-Type: application/json; charset=utf-8');
