@@ -30,7 +30,7 @@ T = {
   cta1='Ver servicios', cta2='Solicitar cotización',
   live='EN VIVO', stats=[('99.9%','uptime garantizado'),('L–V','soporte de 8 a 18 h'),('EE. UU.','servidores VPS'),('8+','años de servicio')],
   a_tag='Nosotros', a_h='Porque lograr un sueño es posible',
-  a_p='En SPC Server, nuestro equipo de profesionales trabaja cada día para ofrecer una experiencia de servicio única a nuestros clientes.',
+  a_p='SPC Server es un proveedor independiente de soluciones tecnológicas, especializado en alojamiento web, streaming y desarrollo de soluciones digitales para empresas y emprendedores.</p><p>Nuestro objetivo es ofrecer servicios confiables, atención personalizada y precios competitivos para clientes en Estados Unidos y Latinoamérica.',
   founders=[('rogelio','Rogelio León Palomino','Cofundador · Desarrollador y diseñador web','Sabemos que puede haber contratiempos, pero con inteligencia y determinación se alcanzan las metas más audaces. Nuestra visión es convertirnos en la principal referencia en telecomunicaciones.'),
             ('juancarlos','Juan Carlos León Gómez','Cofundador · Diseñador gráfico y fotógrafo','Cuando comenzamos SPC Server teníamos un sueño, muchas ideas y la actitud para ejecutarlas. Si haces un buen trabajo para tus clientes, generas más buenos proyectos.')],
   band_h='Servidores VPS en Estados Unidos', band_p='Alojamos tu web, tu radio y tu video en servidores VPS en EE. UU. Te atendemos por correo y teléfono desde Aurora, Colorado.',
@@ -71,7 +71,7 @@ T = {
   cta1='See our services', cta2='Request a quote',
   live='LIVE', stats=[('99.9%','guaranteed uptime'),('Mon–Fri','support 8am–6pm'),('USA','VPS servers'),('8+','years of service')],
   a_tag='About us', a_h='Because making a dream come true is possible',
-  a_p='At SPC Server, our team of professionals works every day to give our customers a unique service experience.',
+  a_p='SPC Server is an independent technology solutions provider specializing in web hosting, streaming and digital solutions for businesses and entrepreneurs.</p><p>Our goal is to offer reliable services, personalized support and competitive prices for customers in the United States and Latin America.',
   founders=[('rogelio','Rogelio León Palomino','Co-founder · Web developer and designer','We know there can be setbacks, but with intelligence and determination even the boldest goals can be reached. Our vision is to become the leading reference in telecommunications.'),
             ('juancarlos','Juan Carlos León Gómez','Co-founder · Graphic designer and photographer','When we started SPC Server we had a dream, lots of ideas and the attitude to make them happen. If you do good work for your customers, more good projects follow.')],
   band_h='VPS servers in the United States', band_p='We host your website, radio and video on VPS servers in the USA. We support you by email and phone from Aurora, Colorado.',
@@ -141,7 +141,7 @@ def page(l):
 <meta property="og:locale" content="{'es_ES' if l=='es' else 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css?v=2">
+<link rel="stylesheet" href="/styles.css?v=3">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -203,7 +203,7 @@ def page(l):
 </div>
 <p class="copy">© <span id="y">2026</span> SPC Server. {t['rights']}</p>
 </div></footer>
-<script src="/script.js?v=2" defer></script>
+<script src="/script.js?v=3" defer></script>
 </body>
 </html>
 '''
