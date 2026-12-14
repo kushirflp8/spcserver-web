@@ -43,11 +43,14 @@ T = {
             ('radio','Streaming de audio','Radio online con Shoutcast o Icecast, con panel de control y estadísticas.'),
             ('cog','Administración de servidores','Configuración, monitoreo y mantenimiento de servidores VPS y cPanel.'),
             ('apps','Aplicaciones empresariales','Aplicaciones a medida y automatización de procesos para tu negocio.')],
-  p_tag='Planes y tarifas', p_h='Precios claros para empezar', p_p='Planes mensuales simples y transparentes para streaming profesional de audio y video.',
+  p_tag='Planes y tarifas', p_h='Precios claros para empezar', p_p='Planes mensuales simples y transparentes para hosting y streaming.', ph_lbl='Web Hosting', ps_lbl='Streaming',
+  hplans=[('Hosting Starter','Ideal para tu primer sitio web.','6.99',['1 sitio web','Certificado SSL gratis','Correo empresarial','Panel cPanel'],False),
+          ('Hosting Business','Para negocios con varios sitios y correos.','12.99',['Varios sitios web','Certificado SSL gratis','Más cuentas de correo','Panel cPanel'],True),
+          ('Hosting Premium','Más recursos para sitios con más tráfico.','19.99',['Más espacio y tráfico','Certificado SSL gratis','Correo empresarial','Soporte prioritario'],False)],
   mo='/ mes', pop='POPULAR', order='Contratar',
   plans=[('Shoutcast','Perfecto para una radio online con audiencia estable.','12.00',['Calidad 128 kbps','500 oyentes','Panel de control','Soporte por correo y teléfono'],False),
          ('Icecast','Transmisión abierta y flexible para crecer.','15.00',['Calidad 128 kbps','500 oyentes','Estadísticas en vivo','Soporte por correo y teléfono'],False),
-         ('Video Stream','Streaming profesional de video con alta disponibilidad.','45.00',['Video HD','Ancho de banda amplio','Panel Wowza','Soporte prioritario'],True)],
+         ('Video Stream','Streaming profesional de video con alta disponibilidad.','45.00',['Video HD','Ancho de banda amplio','Panel Wowza','Soporte prioritario'],False)],
   c_tag='Clientes', c_h='Historias de confianza', c_p='Empresas y radios de varios países confían en nosotros desde hace más de 8 años.',
   quotes=[('HN','Cámara de Comercio de Honduras','Honduras','SPC Server ha sido a lo largo de estos años un gran socio informático, con gran disponibilidad y un servicio técnico ágil, efectivo y amable.'),
           ('BO','Construcción de plataformas FX','Bolivia','SPC Server ha prestado un excelente servicio a nuestra empresa, con muy buen soporte y acompañamiento.'),
@@ -86,11 +89,14 @@ T = {
             ('radio','Audio Streaming','Online radio with Shoutcast or Icecast, with control panel and statistics.'),
             ('cog','Server Administration','Setup, monitoring and maintenance of VPS servers and cPanel.'),
             ('apps','Business Applications','Custom applications and process automation for your business.')],
-  p_tag='Plans and pricing', p_h='Clear pricing to get started', p_p='Simple, transparent monthly plans for professional audio and video streaming.',
+  p_tag='Plans and pricing', p_h='Clear pricing to get started', p_p='Simple, transparent monthly plans for hosting and streaming.', ph_lbl='Web Hosting', ps_lbl='Streaming',
+  hplans=[('Hosting Starter','Ideal for your first website.','6.99',['1 website','Free SSL certificate','Business email','cPanel control panel'],False),
+          ('Hosting Business','For businesses with several sites and mailboxes.','12.99',['Multiple websites','Free SSL certificate','More email accounts','cPanel control panel'],True),
+          ('Hosting Premium','More resources for higher-traffic sites.','19.99',['More space and traffic','Free SSL certificate','Business email','Priority support'],False)],
   mo='/ month', pop='POPULAR', order='Order now',
   plans=[('Shoutcast','Perfect for an online radio with a steady audience.','12.00',['128 kbps quality','500 listeners','Control panel','Email and phone support'],False),
          ('Icecast','Open, flexible streaming built to grow.','15.00',['128 kbps quality','500 listeners','Live statistics','Email and phone support'],False),
-         ('Video Stream','Professional video streaming with high availability.','45.00',['HD video','Generous bandwidth','Wowza panel','Priority support'],True)],
+         ('Video Stream','Professional video streaming with high availability.','45.00',['HD video','Generous bandwidth','Wowza panel','Priority support'],False)],
   c_tag='Customers', c_h='Stories of trust', c_p='Businesses and radio stations in several countries have trusted us for more than 8 years.',
   quotes=[('HN','Cámara de Comercio de Honduras','Honduras','Over the years SPC Server has been a great IT partner, with high availability and fast, effective and friendly technical support.'),
           ('BO','Construcción de plataformas FX','Bolivia','SPC Server has provided excellent service to our company, with very good support and guidance.'),
@@ -116,10 +122,12 @@ def page(l):
     bars = ''.join(f'<i style="height:{h}%"></i>' for h in (35,55,48,70,62,85,74,92,80,96,88,100))
     founders = ''.join(f'<article class="card founder"><img src="/images/{img}.jpg" alt="{n}" width="88" height="88" loading="lazy"><div><h3>{n}</h3><p class="role">{r}</p><q>{q}</q></div></article>' for img, n, r, q in t['founders'])
     services = ''.join(f'<article class="card"><div class="ico">{ICO[i]}</div><h3>{n}</h3><p>{d}</p></article>' for i, n, d in t['services'])
-    plans = ''.join(f'<article class="card price{" pop" if p else ""}">{"<span class=badge>"+t["pop"]+"</span>" if p else ""}<h3>{n}</h3><p>{d}</p><div class="amount">${a}<span> {t["mo"]}</span></div><ul>{"".join("<li>"+x+"</li>" for x in f)}</ul><a class="btn {"btn-p" if p else "btn-s"}" href="#contacto-sec" data-plan="Streaming: {n}">{t["order"]}</a></article>' for n, d, a, f, p in t['plans'])
+    plan = lambda k, n, d, a, f, p: (f'<article class="card price{" pop" if p else ""}">{"<span class=badge>"+t["pop"]+"</span>" if p else ""}<h3>{n}</h3><p>{d}</p><div class="amount">${a}<span> {t["mo"]}</span></div><ul>{"".join("<li>"+x+"</li>" for x in f)}</ul><a class="btn {"btn-p" if p else "btn-s"}" href="#contacto-sec" data-plan="{k}{n}">{t["order"]}</a></article>')
+    plans_h = ''.join(plan('', *x) for x in t['hplans'])
+    plans_s = ''.join(plan('Streaming: ', *x) for x in t['plans'])
     quotes = ''.join(f'<article class="card quote"><p>“{q}”</p><div class="who"><span class="flag">{c}</span><div><b>{n}</b><span>{w}</span></div></div></article>' for c, n, w, q in t['quotes'])
     panels = ''.join(f'<a href="{u}" target="_blank" rel="noopener">{n}<span aria-hidden="true">↗</span></a>' for u, n in t['panels'])
-    fo = [o for f in t['f_opts'] for o in ([f] + [f'Streaming: {p[0]}' for p in t['plans']] if 'Streaming' in f else [f])]
+    fo = [o for f in t['f_opts'] for o in ([f] + [f'Streaming: {p[0]}' for p in t['plans']] if 'Streaming' in f else [f] + [p[0] for p in t['hplans']] if f == 'Web Hosting' else [f])]
     opts = ''.join(f'<option>{o}</option>' for o in fo)
     ld = {"@context":"https://schema.org","@type":"LocalBusiness","name":"SPC Server",
           "url":SITE+t['path'],"telephone":TELH,"image":SITE+"/images/og.png","description":t['desc'],
@@ -147,7 +155,7 @@ def page(l):
 <meta property="og:locale" content="{'es_ES' if l=='es' else 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css?v=4">
+<link rel="stylesheet" href="/styles.css?v=5">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -177,7 +185,8 @@ def page(l):
 </div></section>
 <section id="precios"><div class="wrap">
 <div class="head center"><span class="tag">{t['p_tag']}</span><h2>{t['p_h']}</h2><p>{t['p_p']}</p></div>
-<div class="grid g3">{plans}</div>
+<h3 class="plan-lbl">{t['ph_lbl']}</h3><div class="grid g3">{plans_h}</div>
+<h3 class="plan-lbl">{t['ps_lbl']}</h3><div class="grid g3">{plans_s}</div>
 </div></section>
 <section id="clientes" class="alt"><div class="wrap">
 <div class="head"><span class="tag">{t['c_tag']}</span><h2>{t['c_h']}</h2><p>{t['c_p']}</p></div>
@@ -209,7 +218,7 @@ def page(l):
 </div>
 <p class="copy">© <span id="y">2026</span> SPC Server. {t['rights']}</p>
 </div></footer>
-<script src="/script.js?v=4" defer></script>
+<script src="/script.js?v=5" defer></script>
 </body>
 </html>
 '''
