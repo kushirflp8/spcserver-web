@@ -33,8 +33,7 @@ T = {
   live='EN VIVO', stats=[('99.9%','uptime garantizado'),('L–V','soporte de 8 a 18 h'),('EE. UU.','servidores VPS'),('8+','años de servicio')],
   a_tag='Nosotros', a_h='Porque lograr un sueño es posible',
   a_p='SPC Server es un proveedor independiente de soluciones tecnológicas, especializado en alojamiento web, streaming y desarrollo de soluciones digitales para empresas y emprendedores.</p><p>Nuestro objetivo es ofrecer servicios confiables, atención personalizada y precios competitivos para clientes en Estados Unidos y Latinoamérica.',
-  founders=[('rogelio','Rogelio León Palomino','Cofundador · Desarrollador y diseñador web','Sabemos que puede haber contratiempos, pero con inteligencia y determinación se alcanzan las metas más audaces. Nuestra visión es convertirnos en la principal referencia en telecomunicaciones.'),
-            ('juancarlos','Juan Carlos León Gómez','Cofundador · Diseñador gráfico y fotógrafo','Cuando comenzamos SPC Server teníamos un sueño, muchas ideas y la actitud para ejecutarlas. Si haces un buen trabajo para tus clientes, generas más buenos proyectos.')],
+  founders=[('rogelio','Rogelio León Palomino','Cofundador · Desarrollador y diseñador web','Sabemos que puede haber contratiempos, pero con inteligencia y determinación se alcanzan las metas más audaces. Nuestra visión es convertirnos en la principal referencia en telecomunicaciones.')],
   why_h='¿Por qué SPC Server?', why=['Atención directa al cliente','Servicios en inglés y español','Hosting con mantenimiento web','Desarrollo de aplicaciones empresariales','Soluciones personalizadas para pequeños negocios'],
   band_h='Servidores VPS en Estados Unidos', band_p='Alojamos tu web, tu radio y tu video en servidores VPS en EE. UU. Te atendemos por correo y teléfono desde Aurora, Colorado.',
   s_tag='Servicios', s_h='Lo que ofrecemos', s_p='Todo lo que tu negocio necesita para estar en internet, en un solo lugar.',
@@ -80,8 +79,7 @@ T = {
   live='LIVE', stats=[('99.9%','guaranteed uptime'),('Mon–Fri','support 8am–6pm'),('USA','VPS servers'),('8+','years of service')],
   a_tag='About us', a_h='Because making a dream come true is possible',
   a_p='SPC Server is an independent technology solutions provider specializing in web hosting, streaming and digital solutions for businesses and entrepreneurs.</p><p>Our goal is to offer reliable services, personalized support and competitive prices for customers in the United States and Latin America.',
-  founders=[('rogelio','Rogelio León Palomino','Co-founder · Web developer and designer','We know there can be setbacks, but with intelligence and determination even the boldest goals can be reached. Our vision is to become the leading reference in telecommunications.'),
-            ('juancarlos','Juan Carlos León Gómez','Co-founder · Graphic designer and photographer','When we started SPC Server we had a dream, lots of ideas and the attitude to make them happen. If you do good work for your customers, more good projects follow.')],
+  founders=[('rogelio','Rogelio León Palomino','Co-founder · Web developer and designer','We know there can be setbacks, but with intelligence and determination even the boldest goals can be reached. Our vision is to become the leading reference in telecommunications.')],
   why_h='Why SPC Server?', why=['Direct customer support','Services in English and Spanish','Hosting with website maintenance','Business application development','Custom solutions for small businesses'],
   band_h='VPS servers in the United States', band_p='We host your website, radio and video on VPS servers in the USA. We support you by email and phone from Aurora, Colorado.',
   s_tag='Services', s_h='What we offer', s_p='Everything your business needs to be online, in one place.',
@@ -178,7 +176,7 @@ def page(l):
 </div></section>
 <section id="nosotros"><div class="wrap">
 <div class="head"><span class="tag">{t['a_tag']}</span><h2>{t['a_h']}</h2><p>{t['a_p']}</p></div>
-<div class="grid g2">{founders}</div>
+<div class="grid">{founders}</div>
 <div class="band"><div class="ico">{ICO['shield']}</div><div><h3>{t['band_h']}</h3><p>{t['band_p']}</p></div></div>
 <div class="why"><h3>{t['why_h']}</h3><ul>{''.join('<li>'+x+'</li>' for x in t['why'])}</ul></div>
 </div></section>
