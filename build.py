@@ -166,10 +166,10 @@ def page(l, kind='home'):
         alts = ('/' + LEGAL[kind]['es'], '/en/' + LEGAL[kind]['en'])
         url = alts[0 if l == 'es' else 1]
     nav = ''.join(f'<li><a href="{P}{h}">{n}</a></li>' for h, n in t['nav'])
-    foot_serv = ''.join(f'<li><a href="{P}#servicios">{n}</a></li>' for i, n, d in t['services'])
+    foot_serv = ''.join(f'<li><a href="{P}#srv-{i}">{n}</a></li>' for i, n, d in t['services'])
     stats = ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in t['stats'])
     founders = ''.join(f'<article class="card founder"><img src="/images/{img}.jpg" alt="{n}" width="88" height="88" loading="lazy"><div><h3>{n}</h3><p class="role">{r}</p><q>{q}</q></div></article>' for img, n, r, q in t['founders'])
-    services = ''.join(f'<article class="card"><div class="ico">{ICO[i]}</div><h3>{n}</h3><p>{d}</p></article>' for i, n, d in t['services'])
+    services = ''.join(f'<article class="card" id="srv-{i}"><div class="ico">{ICO[i]}</div><h3>{n}</h3><p>{d}</p></article>' for i, n, d in t['services'])
     plan = lambda k, n, d, a, f, p: (f'<article class="card price{" pop" if p else ""}">{"<span class=badge>"+t["pop"]+"</span>" if p else ""}<h3>{n}</h3><p>{d}</p><div class="amount">${a}<span> {t["mo"]}</span></div><ul>{"".join("<li>"+x+"</li>" for x in f)}</ul><a class="btn {"btn-p" if p else "btn-s"}" href="#contacto-sec" data-plan="{k}{n}">{t["order"]}</a></article>')
     plans_h = ''.join(plan('', *x) for x in t['hplans'])
     plans_s = ''.join(plan('Streaming: ', *x) for x in t['plans'])
@@ -205,7 +205,7 @@ def page(l, kind='home'):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=9">
+<link rel="stylesheet" href="/styles.css?v=10">
 {ld_tag}</head>
 <body>
 {SPRITE}
@@ -270,7 +270,7 @@ def page(l, kind='home'):
 </div>
 <p class="copy">© <span id="y">2026</span> SPC Server. {t['rights']}</p>
 </div></footer>
-<script src="/script.js?v=9" defer></script>
+<script src="/script.js?v=10" defer></script>
 </body>
 </html>
 '''
