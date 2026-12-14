@@ -19,19 +19,19 @@ SPRITE = open(os.path.join(D, 'favicon.svg'), encoding='utf-8').read().replace('
 T = {
  'es': dict(
   title='SPC Server | Hosting, streaming de radio y video en USA',
-  desc='SPC Server, subsidiaria de SPC ENTERPRISE INC: hosting, dominios, streaming Shoutcast, Icecast y Wowza con infraestructura propia en USA y soporte 24/7.',
+  desc='SPC Server: hosting, dominios y streaming Shoutcast, Icecast y Wowza en servidores VPS en EE. UU. para empresas de EE. UU. y Latinoamérica.',
   nav=[('#nosotros','Nosotros'),('#servicios','Servicios'),('#precios','Precios'),('#clientes','Clientes'),('#contacto-sec','Contacto')],
   menu='Menú', skip='Saltar al contenido',
   tag='Hosting · Streaming · Dominios',
   h1='Streaming de audio y video <em>para tu negocio</em>',
-  lead='SPC Server, subsidiaria de SPC ENTERPRISE INC, ofrece infraestructura propia en USA con hosting empresarial, streaming de audio y video y aplicaciones web, con precios justos y mejora continua.',
+  lead='SPC Server ofrece hosting empresarial, streaming de audio y video y aplicaciones web en servidores VPS en EE. UU., con precios justos y mejora continua.',
   cta1='Ver precios', cta2='Explorar servicios',
-  live='EN VIVO', stats=[('99.9%','uptime garantizado'),('24/7','soporte técnico'),('USA','infraestructura propia'),('8+','años de servicio')],
+  live='EN VIVO', stats=[('99.9%','uptime garantizado'),('24/7','soporte técnico'),('EE. UU.','servidores VPS'),('8+','años de servicio')],
   a_tag='Nosotros', a_h='Porque lograr un sueño es posible',
-  a_p='SPC Server es una subsidiaria de SPC ENTERPRISE INC. Nuestro equipo de profesionales trabaja cada día para ofrecer una experiencia de servicio única a nuestros clientes.',
+  a_p='En SPC Server, nuestro equipo de profesionales trabaja cada día para ofrecer una experiencia de servicio única a nuestros clientes.',
   founders=[('rogelio','Rogelio León Palomino','Cofundador · Desarrollador y diseñador web','Sabemos que puede haber contratiempos, pero con inteligencia y determinación se alcanzan las metas más audaces. Nuestra visión es convertirnos en la principal referencia en telecomunicaciones.'),
             ('juancarlos','Juan Carlos León Gómez','Cofundador · Diseñador gráfico y fotógrafo','Cuando comenzamos SPC Server teníamos un sueño, muchas ideas y la actitud para ejecutarlas. Si haces un buen trabajo para tus clientes, generas más buenos proyectos.')],
-  band_h='No somos revendedores', band_p='Contamos con servidores e infraestructura propia en USA. Damos soporte por email, tickets, chat y teléfono desde nuestras oficinas en Aurora, Colorado.',
+  band_h='Servidores VPS en Estados Unidos', band_p='Alojamos tu web, tu radio y tu video en servidores VPS en EE. UU. Te atendemos por correo y teléfono desde Aurora, Colorado.',
   s_tag='Servicios', s_h='Lo que ofrecemos', s_p='Calidad a tu alcance: soluciones web con tecnología de vanguardia para que tu empresa crezca.',
   services=[('globe','Dominios','Registra tu dominio: el primer paso para tu web, tu tienda o tu correo profesional.'),
             ('server','Web Hosting','Servidores confiables con 99.9 % de uptime para tu presencia digital.'),
@@ -55,24 +55,24 @@ T = {
   panels_h='Área de clientes', panels=[('https://clients.cast-control.net/clientarea.php','Panel de cliente y facturas'),('https://spcstreaming.net/cast/login/index.php','Panel Shoutcast / Icecast')],
   f_name='Nombre', f_mail='Correo electrónico', f_serv='Servicio', f_msg='Mensaje', f_send='Enviar mensaje',
   f_opts=['Consulta general','Shoutcast','Icecast','Video Stream','Web Hosting','Dominios'],
-  foot_p='Hosting, dominios y streaming de audio y video con infraestructura propia en USA.',
+  foot_p='Hosting, dominios y streaming de audio y video en servidores VPS en EE. UU.',
   foot_nav='Navegación', foot_soc='Síguenos', rights='Todos los derechos reservados.',
   other=('EN','/en/'), here='ES', path='/'),
  'en': dict(
   title='SPC Server | Hosting, radio and video streaming in the USA',
-  desc='SPC Server, a subsidiary of SPC ENTERPRISE INC: hosting, domains, Shoutcast, Icecast and Wowza streaming on our own US infrastructure with 24/7 support.',
+  desc='SPC Server: hosting, domains and Shoutcast, Icecast and Wowza streaming on US-based VPS servers for businesses in the US and Latin America.',
   nav=[('#nosotros','About'),('#servicios','Services'),('#precios','Pricing'),('#clientes','Customers'),('#contacto-sec','Contact')],
   menu='Menu', skip='Skip to content',
   tag='Hosting · Streaming · Domains',
   h1='Audio and video streaming <em>for your business</em>',
-  lead='SPC Server, a subsidiary of SPC ENTERPRISE INC, runs its own infrastructure in the USA, offering business hosting, audio and video streaming and web applications at fair prices with continuous improvement.',
+  lead='SPC Server offers business hosting, audio and video streaming and web applications on US-based VPS servers, at fair prices with continuous improvement.',
   cta1='See pricing', cta2='Explore services',
-  live='LIVE', stats=[('99.9%','guaranteed uptime'),('24/7','technical support'),('USA','own infrastructure'),('8+','years of service')],
+  live='LIVE', stats=[('99.9%','guaranteed uptime'),('24/7','technical support'),('USA','VPS servers'),('8+','years of service')],
   a_tag='About us', a_h='Because making a dream come true is possible',
-  a_p='SPC Server is a subsidiary of SPC ENTERPRISE INC. Our team of professionals works every day to give our customers a unique service experience.',
+  a_p='At SPC Server, our team of professionals works every day to give our customers a unique service experience.',
   founders=[('rogelio','Rogelio León Palomino','Co-founder · Web developer and designer','We know there can be setbacks, but with intelligence and determination even the boldest goals can be reached. Our vision is to become the leading reference in telecommunications.'),
             ('juancarlos','Juan Carlos León Gómez','Co-founder · Graphic designer and photographer','When we started SPC Server we had a dream, lots of ideas and the attitude to make them happen. If you do good work for your customers, more good projects follow.')],
-  band_h='We are not resellers', band_p='We run our own servers and infrastructure in the USA. We provide support by email, tickets, chat and phone from our offices in Aurora, Colorado.',
+  band_h='VPS servers in the United States', band_p='We host your website, radio and video on VPS servers in the USA. We support you by email and phone from Aurora, Colorado.',
   s_tag='Services', s_h='What we offer', s_p='Quality within reach: cutting-edge web solutions to help your business grow.',
   services=[('globe','Domains','Register your domain: the first step for your website, online store or business email.'),
             ('server','Web Hosting','Reliable servers with 99.9% uptime for your online presence.'),
@@ -96,7 +96,7 @@ T = {
   panels_h='Customer area', panels=[('https://clients.cast-control.net/clientarea.php','Client panel and invoices'),('https://spcstreaming.net/cast/login/index.php','Shoutcast / Icecast panel')],
   f_name='Name', f_mail='Email', f_serv='Service', f_msg='Message', f_send='Send message',
   f_opts=['General inquiry','Shoutcast','Icecast','Video Stream','Web Hosting','Domains'],
-  foot_p='Hosting, domains and audio and video streaming on our own US infrastructure.',
+  foot_p='Hosting, domains and audio and video streaming on US-based VPS servers.',
   foot_nav='Navigation', foot_soc='Follow us', rights='All rights reserved.',
   other=('ES','/'), here='EN', path='/en/'),
 }
@@ -112,7 +112,7 @@ def page(l):
     quotes = ''.join(f'<article class="card quote"><p>“{q}”</p><div class="who"><span class="flag">{c}</span><div><b>{n}</b><span>{w}</span></div></div></article>' for c, n, w, q in t['quotes'])
     panels = ''.join(f'<a href="{u}" target="_blank" rel="noopener">{n}<span aria-hidden="true">↗</span></a>' for u, n in t['panels'])
     opts = ''.join(f'<option>{o}</option>' for o in t['f_opts'])
-    ld = {"@context":"https://schema.org","@type":"LocalBusiness","name":"SPC Server","parentOrganization":{"@type":"Organization","name":"SPC ENTERPRISE INC"},
+    ld = {"@context":"https://schema.org","@type":"LocalBusiness","name":"SPC Server",
           "url":SITE+t['path'],"telephone":TELH,"image":SITE+"/images/og.png","description":t['desc'],
           "address":{"@type":"PostalAddress","streetAddress":ADDR[0],"addressLocality":"Aurora","addressRegion":"CO","postalCode":"80014","addressCountry":"US"},
           "sameAs":["https://www.facebook.com/spcserver.net"]}
@@ -198,7 +198,7 @@ def page(l):
 <div><h4>{t['foot_nav']}</h4><ul>{nav}</ul></div>
 <div><h4>{t['foot_soc']}</h4><ul><li><a href="https://www.facebook.com/spcserver.net" target="_blank" rel="noopener">Facebook</a></li><li><a href="tel:{TELH}">{TEL}</a></li></ul></div>
 </div>
-<p class="copy">© <span id="y">2026</span> SPC Server · SPC ENTERPRISE INC. {t['rights']}</p>
+<p class="copy">© <span id="y">2026</span> SPC Server. {t['rights']}</p>
 </div></footer>
 <script src="/script.js?v=2" defer></script>
 </body>
