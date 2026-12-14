@@ -110,10 +110,11 @@ def page(l):
     bars = ''.join(f'<i style="height:{h}%"></i>' for h in (35,55,48,70,62,85,74,92,80,96,88,100))
     founders = ''.join(f'<article class="card founder"><img src="/images/{img}.jpg" alt="{n}" width="88" height="88" loading="lazy"><div><h3>{n}</h3><p class="role">{r}</p><q>{q}</q></div></article>' for img, n, r, q in t['founders'])
     services = ''.join(f'<article class="card"><div class="ico">{ICO[i]}</div><h3>{n}</h3><p>{d}</p></article>' for i, n, d in t['services'])
-    plans = ''.join(f'<article class="card price{" pop" if p else ""}">{"<span class=badge>"+t["pop"]+"</span>" if p else ""}<h3>{n}</h3><p>{d}</p><div class="amount">${a}<span> {t["mo"]}</span></div><ul>{"".join("<li>"+x+"</li>" for x in f)}</ul><a class="btn {"btn-p" if p else "btn-s"}" href="#contacto-sec" data-plan="Streaming">{t["order"]}</a></article>' for n, d, a, f, p in t['plans'])
+    plans = ''.join(f'<article class="card price{" pop" if p else ""}">{"<span class=badge>"+t["pop"]+"</span>" if p else ""}<h3>{n}</h3><p>{d}</p><div class="amount">${a}<span> {t["mo"]}</span></div><ul>{"".join("<li>"+x+"</li>" for x in f)}</ul><a class="btn {"btn-p" if p else "btn-s"}" href="#contacto-sec" data-plan="Streaming: {n}">{t["order"]}</a></article>' for n, d, a, f, p in t['plans'])
     quotes = ''.join(f'<article class="card quote"><p>“{q}”</p><div class="who"><span class="flag">{c}</span><div><b>{n}</b><span>{w}</span></div></div></article>' for c, n, w, q in t['quotes'])
     panels = ''.join(f'<a href="{u}" target="_blank" rel="noopener">{n}<span aria-hidden="true">↗</span></a>' for u, n in t['panels'])
-    opts = ''.join(f'<option>{o}</option>' for o in t['f_opts'])
+    fo = [o for f in t['f_opts'] for o in ([f] + [f'Streaming: {p[0]}' for p in t['plans']] if f == 'Streaming' else [f])]
+    opts = ''.join(f'<option>{o}</option>' for o in fo)
     ld = {"@context":"https://schema.org","@type":"LocalBusiness","name":"SPC Server",
           "url":SITE+t['path'],"telephone":TELH,"image":SITE+"/images/og.png","description":t['desc'],
           "address":{"@type":"PostalAddress","streetAddress":ADDR[0],"addressLocality":"Aurora","addressRegion":"CO","postalCode":"80014","addressCountry":"US"},
