@@ -146,9 +146,9 @@ def page(l):
 <a class="skip" href="#main">{t['skip']}</a>
 <header><div class="wrap nav">
 <a class="logo" href="{t['path']}">{LOGO}<span>SPC <b>Server</b></span></a>
+<button class="burger" aria-controls="menu" aria-expanded="false" aria-label="{t['menu']}">☰</button>
 <nav aria-label="{t['menu']}"><ul class="menu" id="menu">{nav}
 <li class="lang" aria-label="Idioma / Language"><span aria-current="true">{t['here']}</span><a href="{o_path}" hreflang="{o_lang.lower()}" lang="{o_lang.lower()}">{o_lang}</a></li></ul></nav>
-<button class="burger" aria-controls="menu" aria-expanded="false" aria-label="{t['menu']}">☰</button>
 </div></header>
 '''
     body = f'''<main id="main">
