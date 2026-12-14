@@ -1,0 +1,211 @@
+import json, os
+D = os.path.dirname(os.path.abspath(__file__))
+SITE = 'https://spcserver.com'
+TEL, TELH = '720-884-6542', '+17208846542'
+ADDR = ['3131 S. Vaughn Way Suite #135', 'Aurora, CO 80014']
+ICO = {
+ 'globe': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>',
+ 'server': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>',
+ 'radio': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg>',
+ 'video': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3z"/></svg>',
+ 'shield': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+ 'pin': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+ 'phone': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+ 'clock': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+}
+LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#lg"/></svg>'
+SPRITE = open(os.path.join(D, 'favicon.svg'), encoding='utf-8').read().replace('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 64 64">').replace('</svg>', '</symbol></svg>')
+
+T = {
+ 'es': dict(
+  title='SPC Server | Hosting, streaming de radio y video en USA',
+  desc='SPC Server, subsidiaria de SPC ENTERPRISE INC: hosting, dominios, streaming Shoutcast, Icecast y Wowza con infraestructura propia en USA y soporte 24/7.',
+  nav=[('#nosotros','Nosotros'),('#servicios','Servicios'),('#precios','Precios'),('#clientes','Clientes'),('#contacto-sec','Contacto')],
+  menu='Menú', skip='Saltar al contenido',
+  tag='Hosting · Streaming · Dominios',
+  h1='Streaming de audio y video <em>para tu negocio</em>',
+  lead='SPC Server, subsidiaria de SPC ENTERPRISE INC, ofrece infraestructura propia en USA con hosting empresarial, streaming de audio y video y aplicaciones web, con precios justos y mejora continua.',
+  cta1='Ver precios', cta2='Explorar servicios',
+  live='EN VIVO', stats=[('99.9%','uptime garantizado'),('24/7','soporte técnico'),('USA','infraestructura propia'),('8+','años de servicio')],
+  a_tag='Nosotros', a_h='Porque lograr un sueño es posible',
+  a_p='SPC Server es una subsidiaria de SPC ENTERPRISE INC. Nuestro equipo de profesionales trabaja cada día para ofrecer una experiencia de servicio única a nuestros clientes.',
+  founders=[('rogelio','Rogelio León Palomino','Cofundador · Desarrollador y diseñador web','Sabemos que puede haber contratiempos, pero con inteligencia y determinación se alcanzan las metas más audaces. Nuestra visión es convertirnos en la principal referencia en telecomunicaciones.'),
+            ('juancarlos','Juan Carlos León Gómez','Cofundador · Diseñador gráfico y fotógrafo','Cuando comenzamos SPC Server teníamos un sueño, muchas ideas y la actitud para ejecutarlas. Si haces un buen trabajo para tus clientes, generas más buenos proyectos.')],
+  band_h='No somos revendedores', band_p='Contamos con servidores e infraestructura propia en USA. Damos soporte por email, tickets, chat y teléfono desde nuestras oficinas en Aurora, Colorado.',
+  s_tag='Servicios', s_h='Lo que ofrecemos', s_p='Calidad a tu alcance: soluciones web con tecnología de vanguardia para que tu empresa crezca.',
+  services=[('globe','Dominios','Registra tu dominio: el primer paso para tu web, tu tienda o tu correo profesional.'),
+            ('server','Web Hosting','Servidores confiables con 99.9 % de uptime para tu presencia digital.'),
+            ('radio','Shoutcast e Icecast','Transmisión de audio en vivo para radios online, compatible con todos los reproductores.'),
+            ('video','Wowza Streaming','Streaming profesional de video en vivo o bajo demanda, para cualquier audiencia.')],
+  p_tag='Planes y tarifas', p_h='Precios claros para empezar', p_p='Planes mensuales simples y transparentes para streaming profesional de audio y video.',
+  mo='/ mes', pop='POPULAR', order='Contratar',
+  plans=[('Shoutcast','Perfecto para una radio online con audiencia estable.','12.00',['Calidad 128 kbps','500 oyentes','Panel de control','Soporte 24/7'],False),
+         ('Icecast','Transmisión abierta y flexible para crecer.','15.00',['Calidad 128 kbps','500 oyentes','Estadísticas en vivo','Soporte 24/7'],False),
+         ('Video Stream','Streaming profesional de video con alta disponibilidad.','45.00',['Video HD','Ancho de banda amplio','Panel Wowza','Soporte prioritario'],True)],
+  c_tag='Clientes', c_h='Historias de confianza', c_p='Empresas y radios de varios países confían en nosotros desde hace más de 8 años.',
+  quotes=[('HN','Cámara de Comercio de Honduras','Honduras','SPC Server ha sido a lo largo de estos años un gran socio informático, con gran disponibilidad y un servicio técnico ágil, efectivo y amable.'),
+          ('BO','Construcción de plataformas FX','Bolivia','SPC Server ha prestado un excelente servicio a nuestra empresa, con muy buen soporte y acompañamiento.'),
+          ('CL','Radio Futuro','Chile','El servicio ha sido de lo mejor. La eficacia y el profesionalismo del equipo nos dan la confianza que necesitamos.'),
+          ('BO','Seguridad y Sistemas Bolivia','Bolivia','Un servicio oportuno, con el que hemos construido una relación comercial de largo plazo.'),
+          ('PL','Slaskie Radio','Polonia','Estamos al aire cada día gracias a SPC Server. Un servicio confiable y constante para nuestra radio.'),
+          ('MX','Radio Nuevo León','México','El servicio de ayuda es rápido y fácil de entender.'),
+          ('US','Radio La Voz de Cristo','Carolina del Norte, USA','Agradecemos el excelente servicio durante estos 5 años. Recomendamos SPC Server.')],
+  k_tag='Contacto', k_h='Hablemos de tu proyecto', k_p='Escríbenos y te respondemos lo antes posible.',
+  where='Oficina', call='Teléfono', hours='Soporte técnico 24/7',
+  panels_h='Área de clientes', panels=[('https://clients.cast-control.net/clientarea.php','Panel de cliente y facturas'),('https://spcstreaming.net/cast/login/index.php','Panel Shoutcast / Icecast')],
+  f_name='Nombre', f_mail='Correo electrónico', f_serv='Servicio', f_msg='Mensaje', f_send='Enviar mensaje',
+  f_opts=['Consulta general','Shoutcast','Icecast','Video Stream','Web Hosting','Dominios'],
+  foot_p='Hosting, dominios y streaming de audio y video con infraestructura propia en USA.',
+  foot_nav='Navegación', foot_soc='Síguenos', rights='Todos los derechos reservados.',
+  other=('EN','/en/'), here='ES', path='/'),
+ 'en': dict(
+  title='SPC Server | Hosting, radio and video streaming in the USA',
+  desc='SPC Server, a subsidiary of SPC ENTERPRISE INC: hosting, domains, Shoutcast, Icecast and Wowza streaming on our own US infrastructure with 24/7 support.',
+  nav=[('#nosotros','About'),('#servicios','Services'),('#precios','Pricing'),('#clientes','Customers'),('#contacto-sec','Contact')],
+  menu='Menu', skip='Skip to content',
+  tag='Hosting · Streaming · Domains',
+  h1='Audio and video streaming <em>for your business</em>',
+  lead='SPC Server, a subsidiary of SPC ENTERPRISE INC, runs its own infrastructure in the USA, offering business hosting, audio and video streaming and web applications at fair prices with continuous improvement.',
+  cta1='See pricing', cta2='Explore services',
+  live='LIVE', stats=[('99.9%','guaranteed uptime'),('24/7','technical support'),('USA','own infrastructure'),('8+','years of service')],
+  a_tag='About us', a_h='Because making a dream come true is possible',
+  a_p='SPC Server is a subsidiary of SPC ENTERPRISE INC. Our team of professionals works every day to give our customers a unique service experience.',
+  founders=[('rogelio','Rogelio León Palomino','Co-founder · Web developer and designer','We know there can be setbacks, but with intelligence and determination even the boldest goals can be reached. Our vision is to become the leading reference in telecommunications.'),
+            ('juancarlos','Juan Carlos León Gómez','Co-founder · Graphic designer and photographer','When we started SPC Server we had a dream, lots of ideas and the attitude to make them happen. If you do good work for your customers, more good projects follow.')],
+  band_h='We are not resellers', band_p='We run our own servers and infrastructure in the USA. We provide support by email, tickets, chat and phone from our offices in Aurora, Colorado.',
+  s_tag='Services', s_h='What we offer', s_p='Quality within reach: cutting-edge web solutions to help your business grow.',
+  services=[('globe','Domains','Register your domain: the first step for your website, online store or business email.'),
+            ('server','Web Hosting','Reliable servers with 99.9% uptime for your online presence.'),
+            ('radio','Shoutcast & Icecast','Live audio streaming for online radio stations, compatible with every player.'),
+            ('video','Wowza Streaming','Professional live and on-demand video streaming for any audience.')],
+  p_tag='Plans and pricing', p_h='Clear pricing to get started', p_p='Simple, transparent monthly plans for professional audio and video streaming.',
+  mo='/ month', pop='POPULAR', order='Order now',
+  plans=[('Shoutcast','Perfect for an online radio with a steady audience.','12.00',['128 kbps quality','500 listeners','Control panel','24/7 support'],False),
+         ('Icecast','Open, flexible streaming built to grow.','15.00',['128 kbps quality','500 listeners','Live statistics','24/7 support'],False),
+         ('Video Stream','Professional video streaming with high availability.','45.00',['HD video','Generous bandwidth','Wowza panel','Priority support'],True)],
+  c_tag='Customers', c_h='Stories of trust', c_p='Businesses and radio stations in several countries have trusted us for more than 8 years.',
+  quotes=[('HN','Cámara de Comercio de Honduras','Honduras','Over the years SPC Server has been a great IT partner, with high availability and fast, effective and friendly technical support.'),
+          ('BO','Construcción de plataformas FX','Bolivia','SPC Server has provided excellent service to our company, with very good support and guidance.'),
+          ('CL','Radio Futuro','Chile','The service has been the best. The team\'s efficiency and professionalism give us the confidence we need.'),
+          ('BO','Seguridad y Sistemas Bolivia','Bolivia','Timely service, and a company with which we have built a long-term business relationship.'),
+          ('PL','Slaskie Radio','Poland','We are on the air every day thanks to SPC Server. Reliable, consistent service for our radio.'),
+          ('MX','Radio Nuevo León','Mexico','Their help desk is fast and easy to understand.'),
+          ('US','Radio La Voz de Cristo','North Carolina, USA','Thank you for the excellent service over these 5 years. We recommend SPC Server.')],
+  k_tag='Contact', k_h='Let\'s talk about your project', k_p='Write to us and we will get back to you as soon as possible.',
+  where='Office', call='Phone', hours='24/7 technical support',
+  panels_h='Customer area', panels=[('https://clients.cast-control.net/clientarea.php','Client panel and invoices'),('https://spcstreaming.net/cast/login/index.php','Shoutcast / Icecast panel')],
+  f_name='Name', f_mail='Email', f_serv='Service', f_msg='Message', f_send='Send message',
+  f_opts=['General inquiry','Shoutcast','Icecast','Video Stream','Web Hosting','Domains'],
+  foot_p='Hosting, domains and audio and video streaming on our own US infrastructure.',
+  foot_nav='Navigation', foot_soc='Follow us', rights='All rights reserved.',
+  other=('ES','/'), here='EN', path='/en/'),
+}
+
+def page(l):
+    t = T[l]; pre = '' if l == 'es' else '../'
+    nav = ''.join(f'<li><a href="{h}">{n}</a></li>' for h, n in t['nav'])
+    stats = ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in t['stats'])
+    bars = ''.join(f'<i style="height:{h}%"></i>' for h in (35,55,48,70,62,85,74,92,80,96,88,100))
+    founders = ''.join(f'<article class="card founder"><img src="/images/{img}.jpg" alt="{n}" width="88" height="88" loading="lazy"><div><h3>{n}</h3><p class="role">{r}</p><q>{q}</q></div></article>' for img, n, r, q in t['founders'])
+    services = ''.join(f'<article class="card"><div class="ico">{ICO[i]}</div><h3>{n}</h3><p>{d}</p></article>' for i, n, d in t['services'])
+    plans = ''.join(f'<article class="card price{" pop" if p else ""}">{"<span class=badge>"+t["pop"]+"</span>" if p else ""}<h3>{n}</h3><p>{d}</p><div class="amount">${a}<span> {t["mo"]}</span></div><ul>{"".join("<li>"+x+"</li>" for x in f)}</ul><a class="btn {"btn-p" if p else "btn-s"}" href="#contacto-sec" data-plan="{n}">{t["order"]}</a></article>' for n, d, a, f, p in t['plans'])
+    quotes = ''.join(f'<article class="card quote"><p>“{q}”</p><div class="who"><span class="flag">{c}</span><div><b>{n}</b><span>{w}</span></div></div></article>' for c, n, w, q in t['quotes'])
+    panels = ''.join(f'<a href="{u}" target="_blank" rel="noopener">{n}<span aria-hidden="true">↗</span></a>' for u, n in t['panels'])
+    opts = ''.join(f'<option>{o}</option>' for o in t['f_opts'])
+    ld = {"@context":"https://schema.org","@type":"LocalBusiness","name":"SPC Server","parentOrganization":{"@type":"Organization","name":"SPC ENTERPRISE INC"},
+          "url":SITE+t['path'],"telephone":TELH,"image":SITE+"/images/og.png","description":t['desc'],
+          "address":{"@type":"PostalAddress","streetAddress":ADDR[0],"addressLocality":"Aurora","addressRegion":"CO","postalCode":"80014","addressCountry":"US"},
+          "sameAs":["https://www.facebook.com/spcserver.net"]}
+    o_lang, o_path = t['other']
+    head = f'''<!DOCTYPE html>
+<html lang="{l}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t['title']}</title>
+<meta name="description" content="{t['desc']}">
+<link rel="canonical" href="{SITE}{t['path']}">
+<link rel="alternate" hreflang="es" href="{SITE}/">
+<link rel="alternate" hreflang="en" href="{SITE}/en/">
+<link rel="alternate" hreflang="x-default" href="{SITE}/">
+<meta name="theme-color" content="#07111f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SPC Server">
+<meta property="og:title" content="{t['title']}">
+<meta property="og:description" content="{t['desc']}">
+<meta property="og:url" content="{SITE}{t['path']}">
+<meta property="og:image" content="{SITE}/images/og.png">
+<meta property="og:locale" content="{'es_ES' if l=='es' else 'en_US'}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+{SPRITE}
+<a class="skip" href="#main">{t['skip']}</a>
+<header><div class="wrap nav">
+<a class="logo" href="{t['path']}">{LOGO}<span>SPC <b>Server</b></span></a>
+<button class="burger" aria-controls="menu" aria-expanded="false" aria-label="{t['menu']}">☰</button>
+<nav aria-label="{t['menu']}"><ul class="menu" id="menu">{nav}
+<li class="lang" aria-label="Idioma / Language"><span aria-current="true">{t['here']}</span><a href="{o_path}" hreflang="{o_lang.lower()}" lang="{o_lang.lower()}">{o_lang}</a></li></ul></nav>
+</div></header>
+'''
+    body = f'''<main id="main">
+<section class="hero"><div class="wrap">
+<div><span class="tag">{t['tag']}</span><h1>{t['h1']}</h1><p class="lead">{t['lead']}</p>
+<div class="cta"><a class="btn btn-p" href="#precios">{t['cta1']}</a><a class="btn btn-s" href="#servicios">{t['cta2']}</a></div></div>
+<div class="live" aria-hidden="true"><small><span class="dot"></span>{t['live']} · STREAMING</small><div class="bars">{bars}</div><div class="stats">{stats}</div></div>
+</div></section>
+<section id="nosotros"><div class="wrap">
+<div class="head"><span class="tag">{t['a_tag']}</span><h2>{t['a_h']}</h2><p>{t['a_p']}</p></div>
+<div class="grid g2">{founders}</div>
+<div class="band"><div class="ico">{ICO['shield']}</div><div><h3>{t['band_h']}</h3><p>{t['band_p']}</p></div></div>
+</div></section>
+<section id="servicios" class="alt"><div class="wrap">
+<div class="head"><span class="tag">{t['s_tag']}</span><h2>{t['s_h']}</h2><p>{t['s_p']}</p></div>
+<div class="grid g4">{services}</div>
+</div></section>
+<section id="precios"><div class="wrap">
+<div class="head center"><span class="tag">{t['p_tag']}</span><h2>{t['p_h']}</h2><p>{t['p_p']}</p></div>
+<div class="grid g3">{plans}</div>
+</div></section>
+<section id="clientes" class="alt"><div class="wrap">
+<div class="head"><span class="tag">{t['c_tag']}</span><h2>{t['c_h']}</h2><p>{t['c_p']}</p></div>
+<div class="grid g3">{quotes}</div>
+</div></section>
+<section id="contacto-sec"><div class="wrap grid contact">
+<div><span class="tag">{t['k_tag']}</span><h2>{t['k_h']}</h2><p class="lead">{t['k_p']}</p>
+<ul class="info"><li>{ICO['pin']}<span><b>{t['where']}</b><br>{ADDR[0]}<br>{ADDR[1]}</span></li>
+<li>{ICO['phone']}<span><b>{t['call']}</b><br><a href="tel:{TELH}">{TEL}</a></span></li>
+<li>{ICO['clock']}<span>{t['hours']}</span></li></ul>
+<h3 style="margin-top:20px">{t['panels_h']}</h3><div class="panels">{panels}</div></div>
+<form class="card" id="contacto" action="/contacto.php" method="post">
+<div class="row"><label>{t['f_name']}<input name="nombre" required maxlength="80" autocomplete="name"></label>
+<label>{t['f_mail']}<input name="email" type="email" required maxlength="120" autocomplete="email"></label></div>
+<label>{t['f_serv']}<select name="servicio" id="servicio">{opts}</select></label>
+<label>{t['f_msg']}<textarea name="mensaje" required maxlength="3000"></textarea></label>
+<label class="hp" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
+<input type="hidden" name="lang" value="{l}">
+<button class="btn btn-p" type="submit">{t['f_send']}</button>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div class="foot">
+<div><a class="logo" href="{t['path']}">{LOGO}<span>SPC <b>Server</b></span></a><p style="margin-top:10px">{t['foot_p']}</p></div>
+<div><h4>{t['foot_nav']}</h4><ul>{nav}</ul></div>
+<div><h4>{t['foot_soc']}</h4><ul><li><a href="https://www.facebook.com/spcserver.net" target="_blank" rel="noopener">Facebook</a></li><li><a href="tel:{TELH}">{TEL}</a></li></ul></div>
+</div>
+<p class="copy">© <span id="y">2026</span> SPC Server · SPC ENTERPRISE INC. {t['rights']}</p>
+</div></footer>
+<script src="/script.js" defer></script>
+</body>
+</html>
+'''
+    return head + body
+
+for l, f in (('es', 'index.html'), ('en', 'en/index.html')):
+    open(os.path.join(D, f), 'w', encoding='utf-8', newline='\n').write(page(l))
+print('ok')
