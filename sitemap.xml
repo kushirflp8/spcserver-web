@@ -6,4 +6,16 @@
   <url><loc>https://spcserver.com/en/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://spcserver.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://spcserver.com/en/"/></url>
+  <url><loc>https://spcserver.com/privacidad.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://spcserver.com/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://spcserver.com/en/privacy.html"/></url>
+  <url><loc>https://spcserver.com/en/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://spcserver.com/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://spcserver.com/en/privacy.html"/></url>
+  <url><loc>https://spcserver.com/terminos.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://spcserver.com/terminos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://spcserver.com/en/terms.html"/></url>
+  <url><loc>https://spcserver.com/en/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://spcserver.com/terminos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://spcserver.com/en/terms.html"/></url>
 </urlset>

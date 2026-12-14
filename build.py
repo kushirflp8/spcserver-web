@@ -115,9 +115,58 @@ T = {
   other=('ES','/'), here='EN', path='/en/'),
 }
 
-def page(l):
+LEGAL = {'priv': {'es': 'privacidad.html', 'en': 'privacy.html'}, 'terms': {'es': 'terminos.html', 'en': 'terms.html'}}
+T['es'].update(
+  hours_short='Lun–Vie, 8:00–18:00 (hora de Colorado)', legal='Legal',
+  priv_t='Política de privacidad', terms_t='Términos del servicio', upd='Última actualización: 13 de diciembre de 2026',
+  priv_d='Cómo SPC Server trata los datos que envías por el formulario de contacto.',
+  terms_d='Condiciones generales de los servicios de SPC Server.',
+  priv_html='<h2>Qué datos recogemos</h2><p>Cuando usas el formulario de contacto recibimos tu nombre, tu correo, el servicio que te interesa y tu mensaje. No usamos herramientas de analítica ni de publicidad.</p>'
+    '<h2>Para qué los usamos</h2><p>Solo para responder tu consulta y, si contratas, para prestarte el servicio. No vendemos ni compartimos tus datos con terceros con fines comerciales.</p>'
+    '<h2>Cómo los guardamos</h2><p>Tu mensaje se envía por correo a nuestro buzón de soporte. Para evitar abusos, guardamos temporalmente un identificador cifrado de tu dirección IP que limita el número de envíos por hora.</p>'
+    '<h2>Cookies</h2><p>No usamos cookies de seguimiento. El sistema de seguridad de nuestro proveedor de hosting puede colocar una cookie técnica para comprobar que el formulario lo envía una persona.</p>'
+    '<h2>Tus derechos</h2><p>Puedes pedirnos acceder a tus datos, corregirlos o borrarlos escribiendo a <a href="mailto:support@spcserver.net">support@spcserver.net</a>.</p>'
+    '<h2>Cambios</h2><p>Podemos actualizar esta política. La fecha de la última versión aparece al inicio de esta página.</p>',
+  terms_html='<h2>Servicios</h2><p>SPC Server ofrece hosting, desarrollo y mantenimiento web, streaming de audio, administración de servidores y aplicaciones empresariales. El alcance de cada servicio se confirma en la cotización o en el plan contratado.</p>'
+    '<h2>Precios y pagos</h2><p>Los precios se muestran en dólares estadounidenses (USD) por mes. Pueden cambiar, y cualquier cambio se avisa antes de la siguiente renovación.</p>'
+    '<h2>Uso aceptable</h2><p>No se permite usar los servicios para contenido ilegal, spam, malware, phishing ni actividades que afecten a otros clientes o a la red. Podemos suspender un servicio que incumpla estas reglas.</p>'
+    '<h2>Soporte</h2><p>El soporte técnico atiende de lunes a viernes, de 8:00 a 18:00 (hora de Colorado), por correo y teléfono.</p>'
+    '<h2>Copias de seguridad</h2><p>Recomendamos que cada cliente mantenga sus propias copias de sus archivos y bases de datos.</p>'
+    '<h2>Responsabilidad</h2><p>Trabajamos para mantener los servicios disponibles, pero no respondemos por pérdidas indirectas causadas por interrupciones ajenas a nuestro control.</p>'
+    '<h2>Cancelación</h2><p>Puedes cancelar un servicio en cualquier momento avisando por correo antes de la siguiente renovación.</p>'
+    '<h2>Contacto</h2><p>Si tienes dudas sobre estos términos, escribe a <a href="mailto:support@spcserver.net">support@spcserver.net</a>.</p>')
+T['en'].update(
+  hours_short='Mon–Fri, 8am–6pm (Mountain Time)', legal='Legal',
+  priv_t='Privacy Policy', terms_t='Terms of Service', upd='Last updated: December 13, 2026',
+  priv_d="How SPC Server handles the data you send through the contact form.",
+  terms_d="General terms for SPC Server services.",
+  priv_html="<h2>What data we collect</h2><p>When you use the contact form we receive your name, your email, the service you are interested in and your message. We do not use analytics or advertising tools.</p>"
+    "<h2>How we use it</h2><p>Only to answer your inquiry and, if you become a customer, to provide the service. We do not sell or share your data with third parties for commercial purposes.</p>"
+    "<h2>How we store it</h2><p>Your message is sent by email to our support mailbox. To prevent abuse, we temporarily keep an encrypted identifier of your IP address that limits the number of submissions per hour.</p>"
+    "<h2>Cookies</h2><p>We do not use tracking cookies. Our hosting provider's security system may set a technical cookie to check that the form is sent by a person.</p>"
+    "<h2>Your rights</h2><p>You can ask us to access, correct or delete your data by writing to <a href=\"mailto:support@spcserver.net\">support@spcserver.net</a>.</p>"
+    "<h2>Changes</h2><p>We may update this policy. The date of the latest version appears at the top of this page.</p>",
+  terms_html="<h2>Services</h2><p>SPC Server provides web hosting, web development and maintenance, audio streaming, server administration and business applications. The scope of each service is confirmed in the quote or the plan you choose.</p>"
+    "<h2>Prices and payment</h2><p>Prices are shown in US dollars (USD) per month. They may change, and any change is announced before the next renewal.</p>"
+    "<h2>Acceptable use</h2><p>The services may not be used for illegal content, spam, malware, phishing or activities that affect other customers or the network. We may suspend a service that breaks these rules.</p>"
+    "<h2>Support</h2><p>Technical support is available Monday to Friday, 8am to 6pm (Mountain Time), by email and phone.</p>"
+    "<h2>Backups</h2><p>We recommend that every customer keeps their own copies of their files and databases.</p>"
+    "<h2>Liability</h2><p>We work to keep the services available, but we are not liable for indirect losses caused by interruptions beyond our control.</p>"
+    "<h2>Cancellation</h2><p>You can cancel a service at any time by notifying us by email before the next renewal.</p>"
+    "<h2>Contact</h2><p>If you have questions about these terms, write to <a href=\"mailto:support@spcserver.net\">support@spcserver.net</a>.</p>")
+
+
+def page(l, kind='home'):
     t = T[l]; pre = '' if l == 'es' else '../'
-    nav = ''.join(f'<li><a href="{h}">{n}</a></li>' for h, n in t['nav'])
+    P = '' if kind == 'home' else t['path']
+    if kind == 'home':
+        title, desc, url, alts = t['title'], t['desc'], t['path'], ('/', '/en/')
+    else:
+        title, desc = t[kind+'_t'] + ' | SPC Server', t[kind+'_d']
+        alts = ('/' + LEGAL[kind]['es'], '/en/' + LEGAL[kind]['en'])
+        url = alts[0 if l == 'es' else 1]
+    nav = ''.join(f'<li><a href="{P}{h}">{n}</a></li>' for h, n in t['nav'])
+    foot_serv = ''.join(f'<li><a href="{P}#servicios">{n}</a></li>' for i, n, d in t['services'])
     stats = ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in t['stats'])
     founders = ''.join(f'<article class="card founder"><img src="/images/{img}.jpg" alt="{n}" width="88" height="88" loading="lazy"><div><h3>{n}</h3><p class="role">{r}</p><q>{q}</q></div></article>' for img, n, r, q in t['founders'])
     services = ''.join(f'<article class="card"><div class="ico">{ICO[i]}</div><h3>{n}</h3><p>{d}</p></article>' for i, n, d in t['services'])
@@ -132,42 +181,43 @@ def page(l):
           "url":SITE+t['path'],"telephone":TELH,"image":SITE+"/images/og.png","description":t['desc'],
           "address":{"@type":"PostalAddress","streetAddress":ADDR[0],"addressLocality":"Aurora","addressRegion":"CO","postalCode":"80014","addressCountry":"US"},"openingHours":"Mo-Fr 08:00-18:00",
           "sameAs":["https://www.facebook.com/spcserver.net"]}
-    o_lang, o_path = t['other']
+    ld_tag = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if kind == 'home' else ''
+    o_lang = t['other'][0]; o_path = alts[1 if l == 'es' else 0]
     head = f'''<!DOCTYPE html>
 <html lang="{l}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{t['title']}</title>
-<meta name="description" content="{t['desc']}">
-<link rel="canonical" href="{SITE}{t['path']}">
-<link rel="alternate" hreflang="es" href="{SITE}/">
-<link rel="alternate" hreflang="en" href="{SITE}/en/">
-<link rel="alternate" hreflang="x-default" href="{SITE}/">
-<meta name="theme-color" content="#07111f">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{SITE}{url}">
+<link rel="alternate" hreflang="es" href="{SITE}{alts[0]}">
+<link rel="alternate" hreflang="en" href="{SITE}{alts[1]}">
+<link rel="alternate" hreflang="x-default" href="{SITE}{alts[0]}">
+<meta name="theme-color" content="#0B1736">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SPC Server">
-<meta property="og:title" content="{t['title']}">
-<meta property="og:description" content="{t['desc']}">
-<meta property="og:url" content="{SITE}{t['path']}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{SITE}{url}">
 <meta property="og:image" content="{SITE}/images/og.png">
 <meta property="og:locale" content="{'es_ES' if l=='es' else 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css?v=8">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-</head>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=9">
+{ld_tag}</head>
 <body>
 {SPRITE}
 <a class="skip" href="#main">{t['skip']}</a>
 <header><div class="wrap nav">
 <a class="logo" href="{t['path']}">{LOGO}<span>SPC <b>Server</b></span></a>
 <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="{t['menu']}">☰</button>
-<nav aria-label="{t['menu']}"><ul class="menu" id="menu">{nav}<li><a class="btn btn-p nav-cta" href="#contacto-sec">{t['cta_nav']}</a></li>
+<nav aria-label="{t['menu']}"><ul class="menu" id="menu">{nav}<li><a class="btn btn-p nav-cta" href="{P}#contacto-sec">{t['cta_nav']}</a></li>
 <li class="lang" aria-label="Idioma / Language"><span aria-current="true">{t['here']}</span><a href="{o_path}" hreflang="{o_lang.lower()}" lang="{o_lang.lower()}">{o_lang}</a></li></ul></nav>
 </div></header>
 '''
-    body = f'''<main id="main">
+    main = f'''<main id="main">
 <section class="hero"><div class="wrap">
 <div><span class="tag">{t['tag']}</span><h1>{t['h1']}</h1><p class="sub">{t['sub']}</p><p class="lead">{t['lead']}</p>
 <div class="cta"><a class="btn btn-s" href="#servicios">{t['cta1']}</a><a class="btn btn-p" href="#contacto-sec">{t['cta2']}</a></div></div>
@@ -210,20 +260,25 @@ def page(l):
 </form>
 </div></section>
 </main>
-<footer><div class="wrap">
+'''
+    foot = f'''<footer><div class="wrap">
 <div class="foot">
-<div><a class="logo" href="{t['path']}">{LOGO}<span>SPC <b>Server</b></span></a><p style="margin-top:10px">{t['foot_p']}</p></div>
-<div><h4>{t['foot_nav']}</h4><ul>{nav}</ul></div>
-<div><h4>{t['foot_soc']}</h4><ul><li><a href="https://www.facebook.com/spcserver.net" target="_blank" rel="noopener">Facebook</a></li><li><a href="tel:{TELH}">{TEL}</a></li></ul></div>
+<div><a class="logo" href="{t['path']}">{LOGO}<span>SPC <b>Server</b></span></a><p>{t['foot_p']}</p><p><a href="https://www.facebook.com/spcserver.net" target="_blank" rel="noopener">Facebook</a></p></div>
+<div><h4>{t['s_tag']}</h4><ul>{foot_serv}</ul></div>
+<div><h4>{t['k_tag']}</h4><ul><li>{ADDR[0]}<br>{ADDR[1]}</li><li><a href="tel:{TELH}">{TEL}</a></li><li>{t['hours_short']}</li></ul></div>
+<div><h4>{t['legal']}</h4><ul><li><a href="{t['path']}{LEGAL['priv'][l]}">{t['priv_t']}</a></li><li><a href="{t['path']}{LEGAL['terms'][l]}">{t['terms_t']}</a></li></ul></div>
 </div>
 <p class="copy">© <span id="y">2026</span> SPC Server. {t['rights']}</p>
 </div></footer>
-<script src="/script.js?v=8" defer></script>
+<script src="/script.js?v=9" defer></script>
 </body>
 </html>
 '''
-    return head + body
+    legal = f'<main id="main" class="legal"><div class="wrap"><h1>{t[kind+"_t"]}</h1><p class="upd">{t["upd"]}</p>{t[kind+"_html"]}</div></main>\n' if kind != 'home' else ''
+    return head + (main if kind == 'home' else legal) + foot
 
 for l, f in (('es', 'index.html'), ('en', 'en/index.html')):
     open(os.path.join(D, f), 'w', encoding='utf-8', newline='\n').write(page(l))
+for l, f, k in (('es','privacidad.html','priv'),('es','terminos.html','terms'),('en','en/privacy.html','priv'),('en','en/terms.html','terms')):
+    open(os.path.join(D, f), 'w', encoding='utf-8', newline='\n').write(page(l, k))
 print('ok')
